@@ -423,8 +423,13 @@ def init_lenet(in_channels, num_classes, seed=0):
         'fc2': fc2
     }
 
-# Step 45 - forward_conv_block (not yet solved)
-# TODO: implement
+# Step 45 - forward_conv_block
+def forward_conv_block(x, W, b, pool_size, stride, pad):
+    # TODO: run conv2d -> relu -> maxpool2d and return (out, cache_dict)
+    y, conv_cache = conv2d_forward(x, W, b, stride, pad)
+    y_re, relu_cache = relu_forward(y)
+    outputs, pool_cache = maxpool2d_forward(y_re, pool_size, pool_size)
+    return outputs, {'conv_cache': conv_cache, 'relu_cache': relu_cache, 'pool_cache': pool_cache}
 
 # Step 46 - forward_classifier_block (not yet solved)
 # TODO: implement
