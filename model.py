@@ -215,8 +215,36 @@ def conv2d_backward(d_out, cache):
     dx, dW, db = conv2d_grad_input(d_out, cache), conv2d_grad_weights(d_out, cache), conv2d_grad_bias(d_out)
     return dx, dW, db
 
-# Step 22 - maxpool2d_forward (not yet solved)
-# TODO: implement
+# Step 22 - maxpool2d_forward
+def maxpool2d_forward(x, kernel, stride):
+    # TODO: run 2D max pooling and cache the in-window argmax of each output cell.
+    N, C, H, W = x.shape
+    out_h = output_spatial_size(H, kernel, stride, 0)
+    out_w = output_spatial_size(W, kernel, stride, 0)
+    outputans = np.zeros((N, C, out_h, out_w), dtype=x.dtype)
+    argmax = np.zeros((N, C, out_h, out_w), dtype=np.int64)
+    for i in range (N):
+        for j in range (C):
+            for k in range (out_h):
+                for l in range (out_w):
+                    start_h = stride * k
+                    start_w = stride * l 
+                    end_h = min(start_h + kernel, H)
+                    end_w = min(start_w + kernel, W)
+                    window = x[
+                        i, j, start_h : end_h, start_w : end_w
+                    ]
+                    flat_window = window.reshape(-1)
+                    idx = int(np.argmax(flat_window))
+                    outputans[i, j, k, l] = flat_window[idx]
+                    argmax[i, j, k, l] = idx
+    cache = {
+        "x_shape": x.shape,
+        "argmax": argmax,
+        "kernel": kernel,
+        "stride": stride,
+    }
+    return outputans, cache
 
 # Step 23 - scatter_grad_window (not yet solved)
 # TODO: implement
