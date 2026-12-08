@@ -129,8 +129,37 @@ def im2col(images, kernel_h, kernel_w, stride, padding):
     ans = np.stack(patches, axis=1).reshape(N * out_h * out_w, patch_dim)
     return ans
 
-# Step 16 - col2im (not yet solved)
-# TODO: implement
+# Step 16 - col2im
+def col2im(cols, input_shape, kernel_h, kernel_w, stride, padding):
+    # TODO: re-roll a (N*out_h*out_w, C*kh*kw) column matrix back into a (N, C, H, W) tensor
+    N, C, H, W = input_shape
+    out_h = output_spatial_size(H, kernel_h, stride, padding)
+    out_w = output_spatial_size(W, kernel_w, stride, padding)
+
+    H_pad = H + 2 * padding
+    W_pad = W + 2 * padding
+    padded = np.zeros((N, C, H_pad, W_pad), dtype=cols.dtype)
+
+    if out_h <= 0 or out_w <= 0:
+        return (
+            padded[:, :, padding : padding + H, padding : padding + W]
+            if padding > 0
+            else padded
+        )
+
+    # Khôi phục cấu trúc: (N, out_h, out_w, C, kernel_h, kernel_w)
+    cols_reshaped = cols.reshape(N, out_h, out_w, C, kernel_h, kernel_w)
+
+    for i in range(out_h):
+        for j in range(out_w):
+            h_start, w_start = i * stride, j * stride
+            padded[:, :, h_start : h_start + kernel_h, w_start : w_start + kernel_w] += cols_reshaped[
+                :, i, j, :, :, :
+            ]
+
+    if padding > 0:
+        return padded[:, :, padding : padding + H, padding : padding + W]
+    return padded
 
 # Step 17 - conv2d_forward (not yet solved)
 # TODO: implement
