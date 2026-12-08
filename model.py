@@ -41,8 +41,14 @@ def stable_softmax(logits):
     rm = row_sum(ex)
     return ex/rm
 
-# Step 6 - one_hot (not yet solved)
-# TODO: implement
+# Step 6 - one_hot
+def one_hot(labels, num_classes):
+    # TODO: convert integer labels into a (N, num_classes) one-hot float matrix
+    N = len(labels)
+    ans = np.zeros((N, num_classes), dtype=float)
+    for i in range (N):
+        ans[i][labels[i]] = 1.0
+    return ans
 
 # Step 7 - gather_true_class_probs (not yet solved)
 # TODO: implement
