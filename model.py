@@ -50,8 +50,14 @@ def one_hot(labels, num_classes):
         ans[i][labels[i]] = 1.0
     return ans
 
-# Step 7 - gather_true_class_probs (not yet solved)
-# TODO: implement
+# Step 7 - gather_true_class_probs
+def gather_true_class_probs(probs, labels):
+    # TODO: return probs[i, labels[i]] for every row i as a 1D length-N array.
+    N = len(probs)
+    ans = np.zeros(N, dtype=float)
+    for i in range (N):
+        ans[i] = probs[i][labels[i]]
+    return ans
 
 # Step 8 - cross_entropy_loss (not yet solved)
 # TODO: implement
