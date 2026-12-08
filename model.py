@@ -342,8 +342,13 @@ def softmax_cross_entropy_forward(logits, y):
     loss = float(cross_entropy_loss(probs, y))
     return 0.0 if loss == 0.0 else max(0.0, loss)
 
-# Step 35 - softmax_cross_entropy_backward (not yet solved)
-# TODO: implement
+# Step 35 - softmax_cross_entropy_backward
+def softmax_cross_entropy_backward(logits, y):
+    # TODO: return the fused softmax-cross-entropy gradient of shape (N, C).
+    N, C = logits.shape
+    y_one_hot = one_hot(y, C)
+    probs = stable_softmax(logits)
+    return (1/N)*(probs - y_one_hot)
 
 # Step 36 - sgd_step (not yet solved)
 # TODO: implement
