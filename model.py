@@ -161,8 +161,29 @@ def col2im(cols, input_shape, kernel_h, kernel_w, stride, padding):
         return padded[:, :, padding : padding + H, padding : padding + W]
     return padded
 
-# Step 17 - conv2d_forward (not yet solved)
-# TODO: implement
+# Step 17 - conv2d_forward
+def conv2d_forward(x, weights, bias, stride, padding):
+    # TODO: convolve x with weights using im2col, add bias, return output and a backprop cache.
+    C_out, C_in, kernel_h, kernel_w = weights.shape
+    N, _, H, W = x.shape
+    cols = im2col(x, kernel_h, kernel_w, stride, padding) # (N * out_h * out_w, C_in * kernel_h * kernel_w)
+
+    out_h = output_spatial_size(H, kernel_h, stride, padding)
+    out_w = output_spatial_size(W, kernel_w, stride, padding)
+    W_col = weights.reshape(C_out, -1).T # (C_in * kernel_h * kernel_w, C_out)
+
+    outputs = cols @ W_col + bias # (N * out_h * out_w, C_out)
+    outputs = (outputs.reshape(N, out_h, out_w, C_out)).transpose(0,3,1,2) # (N, C_out, out_h, out_w)
+    
+    return outputs, {
+        'x_shape': x.shape,
+        'weights': weights,
+        'cols': cols,
+        'stride': stride,
+        'padding': padding,
+        'kernel_h': kernel_h,
+        'kernel_w': kernel_w
+    }
 
 # Step 18 - conv2d_grad_input (not yet solved)
 # TODO: implement
