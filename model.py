@@ -559,8 +559,40 @@ def iterate_minibatches(x, y, batch_size, seed=0):
         batch_idx = indices[start:start + batch_size]
         yield x[batch_idx], y[batch_idx]
 
-# Step 56 - train_step (not yet solved)
-# TODO: implement
+# Step 56 - train_step
+def train_step(params, opt_state, xb, yb, lr, beta_one, beta_two, eps, step):
+    # TODO: Run forward + loss + backward and apply one Adam update to every parameter.
+    logits, caches = lenet_forward(xb, params)
+    loss_forward = softmax_cross_entropy_forward(logits, yb)
+    d_logits = softmax_cross_entropy_backward(logits, yb)
+    grads = lenet_backward(d_logits, caches)
+
+    new_params = {
+        'conv1': {'W': None, 'b': None},
+        'conv2': {'W': None, 'b': None},
+        'fc1': {'W': None, 'b': None},
+        'fc2': {'W': None, 'b': None}
+    }
+    new_opt = {
+        'conv1': {'W': {'m': None, 'v': None}, 'b': {'m': None, 'v': None}},
+        'conv2': {'W': {'m': None, 'v': None}, 'b': {'m': None, 'v': None}},
+        'fc1': {'W': {'m': None, 'v': None}, 'b': {'m': None, 'v': None}},
+        'fc2': {'W': {'m': None, 'v': None}, 'b': {'m': None, 'v': None}}
+    }
+    for key1, val in params.items():
+        for key2 in val.keys():
+            new_params[key1][key2], new_opt[key1][key2]['m'], new_opt[key1][key2]['v']= adam_step(
+                params[key1][key2], 
+                grads[key1]['d' + key2],
+                opt_state[key1][key2]['m'],
+                opt_state[key1][key2]['v'],
+                step,
+                lr,
+                beta_one,
+                beta_two,
+                eps
+            )
+    return new_params, new_opt, loss_forward
 
 # Step 57 - train_one_epoch (not yet solved)
 # TODO: implement
