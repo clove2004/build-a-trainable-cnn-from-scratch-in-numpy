@@ -604,8 +604,27 @@ def train_one_epoch(params, opt_state, x, y, batch_size, lr, beta_one, beta_two,
         losses.append(loss)
     return params, opt_state, step_counter, losses
 
-# Step 58 - train_loop (not yet solved)
-# TODO: implement
+# Step 58 - train_loop
+def train_loop(params, x_train, y_train, num_epochs, batch_size, lr=1e-3, beta_one=0.9, beta_two=0.999, eps=1e-8, seed=0):
+    # TODO: initialize Adam state, loop epochs calling train_one_epoch, return (params, loss_history).
+    opt_state = {
+        layer_name: {
+            param_name: {
+                'm': np.zeros_like(param_val),
+                'v': np.zeros_like(param_val),
+            }
+            for param_name, param_val in layer_params.items()
+        }
+        for layer_name, layer_params in params.items()
+    }
+    step_counter = 0
+    loss_history = []
+    for epoch in range (num_epochs):
+        params, opt_state, step_counter, losses = train_one_epoch(
+            params, opt_state, x_train, y_train, batch_size, lr, beta_one, beta_two, eps, step_counter, seed + epoch
+        )
+        loss_history.extend(losses)
+    return params, loss_history
 
 # Step 59 - evaluate (not yet solved)
 # TODO: implement
