@@ -474,8 +474,27 @@ def backward_conv_block(dout, cache):
     dx, dW, db = conv2d_backward(d_out_relu, conv_cache)
     return dx, dW, db
 
-# Step 49 - backward_classifier_block (not yet solved)
-# TODO: implement
+# Step 49 - backward_classifier_block
+def backward_classifier_block(dlogits, cache):
+    # TODO: backprop through fc2 -> relu -> fc1 -> flatten using the cached values
+
+    fc2_cache = cache['fc2_cache']
+    d_x2, dW2, db2 = linear_backward(dlogits, fc2_cache)
+
+    relu_cache = cache['relu_cache']
+    d_relu = relu_backward(d_x2, relu_cache)
+
+    fc1_cache = cache['fc1_cache']
+    d_x1, dW1, db1 = linear_backward(d_relu, fc1_cache)
+
+    flatten_cache = cache['flatten_cache']
+    d_flatten = flatten_backward(d_x1, flatten_cache)
+
+    return {
+        'dx': d_flatten,
+        'fc1': {'dW': dW1, 'db': db1},
+        'fc2': {'dW': dW2, 'db': db2}
+    }
 
 # Step 50 - lenet_backward (not yet solved)
 # TODO: implement
