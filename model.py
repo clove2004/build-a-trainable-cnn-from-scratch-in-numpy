@@ -335,8 +335,12 @@ def linear_backward(dout, cache):
     dx, dW, db = linear_grad_input(dout, cache), linear_grad_weights(cache['x'], dout), linear_grad_bias(dout)
     return dx, dW, db
 
-# Step 34 - softmax_cross_entropy_forward (not yet solved)
-# TODO: implement
+# Step 34 - softmax_cross_entropy_forward
+def softmax_cross_entropy_forward(logits, y):
+    # TODO: return the mean cross-entropy loss for logits (N, C) and integer labels y (N,).
+    probs = stable_softmax(logits)
+    loss = float(cross_entropy_loss(probs, y))
+    return 0.0 if loss == 0.0 else max(0.0, loss)
 
 # Step 35 - softmax_cross_entropy_backward (not yet solved)
 # TODO: implement
