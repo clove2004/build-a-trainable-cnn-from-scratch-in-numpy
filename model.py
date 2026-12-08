@@ -99,8 +99,10 @@ def pad_2d(images, pad):
     pad_width = ((0, 0), (0, 0), (pad, pad), (pad, pad))
     return np.pad(images, pad_width=pad_width, mode="constant", constant_values = 0)
 
-# Step 14 - output_spatial_size (not yet solved)
-# TODO: implement
+# Step 14 - output_spatial_size
+def output_spatial_size(input_size, kernel, stride, padding):
+    # TODO: return the conv/pool output spatial dimension from input_size, kernel, stride, padding
+    return ((input_size + 2*padding - kernel)//stride) + 1
 
 # Step 15 - im2col (not yet solved)
 # TODO: implement
