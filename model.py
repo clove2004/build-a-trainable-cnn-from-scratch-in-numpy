@@ -550,8 +550,14 @@ def train_test_split(x, y, test_fraction=0.2, seed=0):
     x_train, y_train = x[per[n_test:]], y[per[n_test:]]
     return x_train, y_train, x_test, y_test
 
-# Step 55 - iterate_minibatches (not yet solved)
-# TODO: implement
+# Step 55 - iterate_minibatches
+def iterate_minibatches(x, y, batch_size, seed=0):
+    # TODO: yield shuffled mini-batches of features and labels for one epoch of training.
+    n_samples = x.shape[0]
+    indices = shuffle_indices(n_samples, seed=seed)
+    for start in range(0, n_samples - batch_size + 1, batch_size):
+        batch_idx = indices[start:start + batch_size]
+        yield x[batch_idx], y[batch_idx]
 
 # Step 56 - train_step (not yet solved)
 # TODO: implement
