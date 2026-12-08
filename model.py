@@ -496,8 +496,25 @@ def backward_classifier_block(dlogits, cache):
         'fc2': {'dW': dW2, 'db': db2}
     }
 
-# Step 50 - lenet_backward (not yet solved)
-# TODO: implement
+# Step 50 - lenet_backward
+def lenet_backward(dlogits, caches):
+    # TODO: walk classifier and conv block caches in reverse to assemble all gradients
+    cache_classifier = caches['classifier']
+    dic = backward_classifier_block(dlogits, cache_classifier)
+    dx, fc1, fc2 = dic['dx'], dic['fc1'], dic['fc2']
+
+    class_block2 = caches['block2']
+    dx_block2, dWconv2, dbconv2 = backward_conv_block(dx, class_block2)
+
+    class_block1 = caches['block1']
+    dx_block1, dWconv1, dbconv1 = backward_conv_block(dx_block2, class_block1)
+
+    return {
+        'conv1': {'dW': dWconv1, 'db': dbconv1},
+        'conv2': {'dW': dWconv2, 'db': dbconv2},
+        'fc1': fc1,
+        'fc2': fc2
+    }
 
 # Step 51 - lenet_predict (not yet solved)
 # TODO: implement
