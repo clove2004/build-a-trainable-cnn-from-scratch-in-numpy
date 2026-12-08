@@ -293,8 +293,13 @@ def flatten_forward(x):
     x_re = x.reshape(N, -1)
     return x_re, {'x_shape': x.shape}
 
-# Step 28 - flatten_backward (not yet solved)
-# TODO: implement
+# Step 28 - flatten_backward
+import numpy as np
+
+def flatten_backward(d_out, cache):
+    # TODO: reshape the upstream gradient back to the original 4D feature map shape.
+    N, C, H, W = cache['x_shape']
+    return d_out.reshape(N, C, H, W)
 
 # Step 29 - linear_forward (not yet solved)
 # TODO: implement
