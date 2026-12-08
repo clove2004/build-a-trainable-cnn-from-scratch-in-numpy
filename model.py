@@ -350,8 +350,12 @@ def softmax_cross_entropy_backward(logits, y):
     probs = stable_softmax(logits)
     return (1/N)*(probs - y_one_hot)
 
-# Step 36 - sgd_step (not yet solved)
-# TODO: implement
+# Step 36 - sgd_step
+import numpy as np
+
+def sgd_step(param, grad, lr):
+    # TODO: return the SGD-updated parameter array (param - lr * grad).
+    return param - lr*grad
 
 # Step 37 - adam_update_m (not yet solved)
 # TODO: implement
