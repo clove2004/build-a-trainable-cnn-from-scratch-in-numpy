@@ -204,8 +204,10 @@ def conv2d_grad_weights(d_out, cache):
     dw = dw.reshape(C_out, C_in * kernel_h, kernel_w).reshape(C_out, C_in, kernel_h, kernel_w)
     return dw
 
-# Step 20 - conv2d_grad_bias (not yet solved)
-# TODO: implement
+# Step 20 - conv2d_grad_bias
+def conv2d_grad_bias(d_out):
+    # TODO: return a length C_out gradient by reducing d_out over batch and spatial axes
+    return np.sum(d_out, axis=(0, 2, 3))
 
 # Step 21 - conv2d_backward (not yet solved)
 # TODO: implement
