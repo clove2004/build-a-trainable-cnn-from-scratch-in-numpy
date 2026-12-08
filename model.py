@@ -383,8 +383,17 @@ def adam_param_step(param, m_hat, v_hat, lr, eps):
     # TODO: apply one Adam parameter update using bias-corrected moments
     return param - lr * m_hat/(np.sqrt(v_hat) + eps)
 
-# Step 41 - adam_step (not yet solved)
-# TODO: implement
+# Step 41 - adam_step
+import numpy as np
+
+def adam_step(param, grad, m, v, t, lr, beta_one, beta_two, eps):
+    # TODO: chain the four Adam helpers and return (new_param, new_m, new_v)
+    m_new = adam_update_m(m, grad, beta_one)
+    v_new = adam_update_v(v, grad, beta_two)
+    m_hat = adam_bias_correct(m_new, beta_one, t)
+    v_hat = adam_bias_correct(v_new, beta_two, t)
+    param_new = adam_param_step(param, m_hat, v_hat, lr, eps)
+    return param_new, m_new, v_new
 
 # Step 42 - init_conv_layer (not yet solved)
 # TODO: implement
