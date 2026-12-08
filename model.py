@@ -255,8 +255,26 @@ def scatter_grad_window(grad_value, argmax_index, kernel):
     ans[argmax_index//kernel, argmax_index%kernel] = grad_value
     return ans
 
-# Step 24 - maxpool2d_backward (not yet solved)
-# TODO: implement
+# Step 24 - maxpool2d_backward
+def maxpool2d_backward(d_out, cache):
+    # TODO: scatter each d_out value to the cached argmax position in its window
+    N, C, out_h, out_w = d_out.shape
+    _, _, h, w = cache["x_shape"]
+    dx = np.zeros((N, C, h, w), dtype=float)
+    for i in range (N):
+        for j in range(C):
+            for k in range (out_h):
+                for l in range (out_w):
+                    start_h = cache["stride"] * k
+                    start_w = cache["stride"] * l 
+                    end_h = min(start_h + cache["kernel"], h)
+                    end_w = min(start_w + cache["kernel"], w)
+                    dx[i, j, start_h:end_h, start_w:end_w] += scatter_grad_window(
+                        d_out[i, j, k, l], 
+                        cache["argmax"][i, j, k, l],
+                        cache["kernel"]
+                    ) 
+    return dx
 
 # Step 25 - relu_forward (not yet solved)
 # TODO: implement
