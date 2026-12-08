@@ -185,8 +185,13 @@ def conv2d_forward(x, weights, bias, stride, padding):
         'kernel_w': kernel_w
     }
 
-# Step 18 - conv2d_grad_input (not yet solved)
-# TODO: implement
+# Step 18 - conv2d_grad_input
+def conv2d_grad_input(d_out, cache):
+    # TODO: backprop d_out through the conv input using col2im
+    C_out, C_in, kernel_h, kernel_w = cache['weights'].shape
+    W = cache['weights'].reshape(C_out, -1) # (C_out, C_in * kernel_h * kernel_w)
+    d = d_out.transpose(0, 2, 3, 1).reshape(-1, C_out) # (N * out_h * out_w, C_out)
+    return col2im(d @ W, cache['x_shape'],kernel_h, kernel_w, cache['stride'], cache['padding'])
 
 # Step 19 - conv2d_grad_weights (not yet solved)
 # TODO: implement
