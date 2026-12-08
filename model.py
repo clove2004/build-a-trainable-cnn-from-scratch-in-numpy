@@ -193,8 +193,16 @@ def conv2d_grad_input(d_out, cache):
     d = d_out.transpose(0, 2, 3, 1).reshape(-1, C_out) # (N * out_h * out_w, C_out)
     return col2im(d @ W, cache['x_shape'],kernel_h, kernel_w, cache['stride'], cache['padding'])
 
-# Step 19 - conv2d_grad_weights (not yet solved)
-# TODO: implement
+# Step 19 - conv2d_grad_weights
+def conv2d_grad_weights(d_out, cache):
+    # TODO: return dL/dW shaped (C_out, C_in, kH, kW) from d_out and the im2col cache.
+
+    # d_out shape (N, C_out, out_h, out_w)
+    C_out, C_in, kernel_h, kernel_w = cache['weights'].shape
+    d = d_out.transpose(1, 0, 2, 3).reshape(C_out, -1) # (C_out, N * out_h * out_w)
+    dw = d @ cache['cols'] # (C_out, C_in * kernel_h * kernel_w)
+    dw = dw.reshape(C_out, C_in * kernel_h, kernel_w).reshape(C_out, C_in, kernel_h, kernel_w)
+    return dw
 
 # Step 20 - conv2d_grad_bias (not yet solved)
 # TODO: implement
